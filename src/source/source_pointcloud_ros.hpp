@@ -78,7 +78,7 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
   offset = addPointField(ros_msg, "intensity", 1, sensor_msgs::PointField::FLOAT32, offset);
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   offset = addPointField(ros_msg, "ring", 1, sensor_msgs::PointField::UINT16, offset);
-  offset = addPointField(ros_msg, "timestamp", 1, sensor_msgs::PointField::FLOAT64, offset);
+  offset = addPointField(ros_msg, "time", 1, sensor_msgs::PointField::FLOAT32, offset);
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
@@ -101,7 +101,7 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
 
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   sensor_msgs::PointCloud2Iterator<uint16_t> iter_ring_(ros_msg, "ring");
-  sensor_msgs::PointCloud2Iterator<double> iter_timestamp_(ros_msg, "timestamp");
+  sensor_msgs::PointCloud2Iterator<float> iter_time_(ros_msg, "time");
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
@@ -128,10 +128,10 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
 
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
         *iter_ring_ = point.ring;
-        *iter_timestamp_ = point.timestamp;
+        *iter_time_ = (float)point.timestamp;
 
         ++iter_ring_;
-        ++iter_timestamp_;
+        ++iter_time_;
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
@@ -160,10 +160,10 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
 
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
       *iter_ring_ = point.ring;
-      *iter_timestamp_ = point.timestamp;
+      *iter_time_ = (float)point.timestamp;
 
       ++iter_ring_;
-      ++iter_timestamp_;
+      ++iter_time_;
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
